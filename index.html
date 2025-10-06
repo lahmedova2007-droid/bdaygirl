@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Открытка — Happy Birthday</title>
+<style>
+  /* Без внешних шрифтов — только системный стек, чтобы ничего не падало */
+  :root{
+    --pink:#ff7e95;
+    --pink-dark:#e3627b;
+    --bg:#ffeef0;
+    --card:#fff;
+    --shadow: rgba(0,0,0,0.12);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    /* лёгкая клетка фона */
+    background-image:
+      linear-gradient(#ffffff22 1px, transparent 1px),
+      linear-gradient(90deg,#ffffff22 1px, transparent 1px);
+    background-size:40px 40px;
+    padding:20px;
+  }
+
+  .card{
+    width:min(1150px,96vw);
+    max-width:1200px;
+    height:520px;
+    border-radius:28px;
+    background:var(--card);
+    box-shadow: 0 18px 40px var(--shadow);
+    padding:36px 46px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    gap:28px;
+    align-items:center;
+  }
+
+  /* левая панель */
+  .left{
+    flex:1;
+    min-width:420px;
+    padding-left:20px;
+    position:relative;
+  }
+
+  h1{
+    margin:0;
+    font-size:72px;
+    line-height:0.95;
+    letter-spacing:-1px;
+    color:#222;
+    font-weight:800;
+  }
+
+  h1 .big{
+    display:block;
+    color:var(--pink);
+    font-size:120px;
+    text-shadow: 4px 4px 0 #222;
+    -webkit-text-stroke: 0.5px #222;
+    animation: pulse 2000ms infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{ text-shadow: 4px 4px 0 #222, 0 0 6px rgba(255,126,149,0.8); transform:scale(1); }
+    50%{ text-shadow: 4px 4px 0 #222, 0 0 20px rgba(255,126,149,0.95); transform:scale(1.02); }
+  }
+
+  .date{
+    display:inline-block;
+    margin-top:22px;
+    background:var(--pink);
+    color:white;
+    padding:12px 28px;
+    border-radius:28px;
+    font-weight:600;
+    box-shadow: 0 4px 0 var(--pink-dark);
+  }
+
+  .cta{
+    display:inline-block;
+    margin-top:18px;
+    background:var(--pink);
+    color:#111;
+    padding:10px 22px;
+    border-radius:22px;
+    text-decoration:none;
+    font-weight:600;
+    box-shadow: 0 4px 0 var(--pink-dark);
+    margin-left:8px;
+    animation: btn 2000ms infinite;
+  }
+
+  @keyframes btn{
+    0%,100%{ transform:scale(1) }
+    50%{ transform:scale(1.04) }
+  }
+
+  /* правая панель с котом */
+  .right{
+    width:520px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    position:relative;
+  }
+
+  .cat-wrap{
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    background:#fff7f9;
+    border:5px solid #222;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition:transform .28s;
+  }
+  .cat-wrap:hover{ transform: translateY(-6px) scale(1.02) }
+
+  /* SVG масштабируется внутрь */
+  .cat-svg{ width:86%; height:86%; display:block }
+
+  .name{
+    display:inline-block;
+    background:var(--pink);
+    padding:10px 26px;
+    border-radius:30px;
+    font-weight:700;
+    box-shadow: 0 4px 0 var(--pink-dark);
+    position:relative;
+    color:#0a0a0a;
+  }
+
+  /* мигающее сердечко рядом с именем */
+  .name::after{
+    content:"💖";
+    position:absolute;
+    right:-34px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:20px;
+    animation: blink 1200ms infinite;
+  }
+  @keyframes blink{
+    0%,100%{ opacity:1; transform:translateY(-50%) scale(1) }
+    50%{ opacity:.35; transform:translateY(-50%) scale(1.25) }
+  }
+
+  /* шарик справа */
+  .balloon{
+    position:absolute;
+    right:40px;
+    top:40px;
+    width:64px;
+    height:86px;
+    border-radius:50%;
+    background:var(--pink);
+    box-shadow: 0 6px 0 var(--pink-dark);
+    animation: float 4500ms ease-in-out infinite;
+  }
+  .balloon::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:-22px;
+    width:2px; height:30px;
+    background:#222;
+    transform:translateX(-50%);
+  }
+  @keyframes float{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+
+  /* плавающие сердечки (самодостаточные элементы) */
+  .heart{
+    position:absolute;
+    font-size:20px;
+    color:var(--pink);
+    animation: floatHeart 3000ms linear infinite;
+  }
+  .heart.heart1{ left:12%; bottom:16%; animation-delay:0ms }
+  .heart.heart2{ left:78%; bottom:22%; animation-delay:700ms }
+  .heart.heart3{ left:50%; bottom:12%; animation-delay:1400ms }
+
+  @keyframes floatHeart{
+    0%{ transform:translateY(0) scale(1); opacity:1 }
+    50%{ transform:translateY(-36px) scale(1.18); opacity:.8 }
+    100%{ transform:translateY(-72px) scale(.85); opacity:0 }
+  }
+
+  /* адаптив */
+  @media (max-width:980px){
+    .card{ flex-direction:column; height:auto; padding:20px; gap:18px }
+    .left{min-width:unset;text-align:center}
+    .right{ width:100% }
+    h1{ font-size:44px }
+    h1 .big{ font-size:72px }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="left">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <h1>Happy <span class="big">Birthday</span></h1>
+      </div>
+
+      <div style="margin-top:12px;">
+        <span class="date">31 октября 2025</span>
+        <a class="cta" href="#">поздравляю с днём рожденья, желаю счастья, здоровья, и всего самого самого лучшего🩷 я очень тебя люблю и буду любить всегда. ты самая красивая, самая очаровательная,заботливая,умная пусть этот день запомнится тебе на долго, люблю, целую. ещё раз с днем рождения ✉️</a>
+      </div>
+      <!-- можно добавить другие украшения слева -->
+    </div>
+
+    <div class="right">
+      <div class="cat-wrap" aria-hidden="true">
+        <!-- Встроенный SVG котик — никаких внешних изображений -->
+        <svg class="cat-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute cat">
+          <!-- тело тенью -->
+          <ellipse cx="100" cy="140" rx="48" ry="30" fill="#6b86a0" opacity="0.12"/>
+          <!-- уши -->
+          <polygon points="58,68 82,18 98,70" fill="#7f9bb3"/>
+          <polygon points="142,68 118,18 102,70" fill="#7f9bb3"/>
+          <polygon points="70,64 82,34 90,64" fill="#ffd1dd"/>
+          <polygon points="130,64 118,34 110,64" fill="#ffd1dd"/>
+          <!-- голова -->
+          <circle cx="100" cy="96" r="56" fill="#7f9bb3"/>
+          <!-- живот/лицо более светлое -->
+          <ellipse cx="100" cy="118" rx="26" ry="20" fill="#f8e6ea"/>
+          <!-- глаза -->
+          <ellipse cx="82" cy="94" rx="10" ry="14" fill="#2b2b2b"/>
+          <ellipse cx="118" cy="94" rx="10" ry="14" fill="#2b2b2b"/>
+          <circle cx="86" cy="90" r="3.2" fill="#fff"/>
+          <circle cx="122" cy="90" r="3.2" fill="#fff"/>
+          <!-- нос -->
+          <path d="M98 110 L102 110 L100 114 Z" fill="#ff9db1"/>
+          <!-- рот -->
+          <path d="M92 118 Q100 124 108 118" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- усы -->
+          <line x1="62" y1="114" x2="88" y2="112" stroke="#222" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
+          <line x1="62" y1="120" x2="88" y2="120" stroke="#222" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
+          <line x1="138" y1="114" x2="112" y2="112" stroke="#222" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
+          <line x1="138" y1="120" x2="112" y2="120" stroke="#222" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
+          <!-- лапка -->
+          <ellipse cx="140" cy="160" rx="18" ry="12" fill="#7f9bb3"/>
+          <ellipse cx="60" cy="160" rx="18" ry="12" fill="#7f9bb3"/>
+          <!-- щёчки -->
+          <circle cx="76" cy="106" r="6" fill="#ffd1dd" opacity="0.95"/>
+          <circle cx="124" cy="106" r="6" fill="#ffd1dd" opacity="0.95"/>
+          <!-- бант сверху -->
+          <g transform="translate(84,58)">
+            <ellipse cx="12" cy="6" rx="12" ry="6" fill="#ffb2c5"/>
+            <path d="M0 6 C6 2 8 12 0 8 Z" fill="#ff9db1"/>
+            <path d="M24 6 C18 2 16 12 24 8 Z" fill="#ff9db1"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="name">Дишка</div>
+    </div>
+
+    <!-- шарик и сердечки — отдельные элементы -->
+    <div class="balloon" aria-hidden="true"></div>
+
+    <div class="heart heart1" aria-hidden="true">💗</div>
+    <div class="heart heart2" aria-hidden="true">💖</div>
+    <div class="heart heart3" aria-hidden="true">💞</div>
+  </div>
+
+</body>
+</html>
